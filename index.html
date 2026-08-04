@@ -1,0 +1,3848 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vaandu 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================================
+RESET
+===================================================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+-webkit-tap-highlight-color:transparent;
+}
+
+html{
+scroll-behavior:smooth;
+min-height:100dvh;
+}
+
+body{
+overflow:hidden;
+overflow-x:hidden;
+background:#000;
+color:white;
+min-height:100dvh;
+}
+
+body.second-page{
+overflow:hidden;
+}
+
+@media(max-width:768px){
+
+body.second-page{
+overflow-y:auto;
+}
+
+}
+
+::-webkit-scrollbar{
+width:0;
+height:0;
+}
+
+/* =====================================================
+PERFORMANCE
+===================================================== */
+
+.sky,
+.sun,
+.moon,
+.float-item,
+.box,
+.btn,
+.glass,
+.ecg-box,
+.photo-frame{
+will-change:transform,opacity;
+transform:translateZ(0);
+backface-visibility:hidden;
+}
+
+/* =====================================================
+LOADER
+===================================================== */
+
+.loader{
+position:fixed;
+inset:0;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999999;
+overflow:hidden;
+}
+
+.loader-text{
+
+font-weight:600;
+
+font-size:
+clamp(1rem,3vw,2rem);
+
+letter-spacing:2px;
+
+color:white;
+
+text-align:center;
+padding:20px;
+
+}
+
+.loader.hide{
+opacity:0;
+visibility:hidden;
+transition:
+opacity 1.8s ease,
+visibility 1.8s ease;
+}
+
+/* =====================================================
+MAIN OPEN
+===================================================== */
+
+.main-content{
+opacity:0;
+}
+
+body.loaded .main-content{
+
+animation:
+openSite 1.6s cubic-bezier(.22,1,.36,1)
+forwards;
+
+}
+
+@keyframes openSite{
+
+0%{
+opacity:0;
+transform:
+scale(1.03)
+translateY(30px);
+filter:blur(10px);
+}
+
+100%{
+opacity:1;
+transform:
+scale(1)
+translateY(0);
+filter:blur(0);
+}
+
+}
+
+/* =====================================================
+REAL SKY
+===================================================== */
+
+.sky{
+
+position:fixed;
+inset:0;
+overflow:hidden;
+z-index:-20;
+
+transition:
+background 8s linear;
+
+}
+
+/* =====================================================
+SUN
+===================================================== */
+
+.sun{
+
+position:absolute;
+
+width:140px;
+height:140px;
+
+border-radius:50%;
+
+background:
+radial-gradient(
+circle,
+#fff9d2 0%,
+#ffd86a 35%,
+#ffaf40 75%
+);
+
+box-shadow:
+0 0 80px rgba(255,210,110,.55),
+0 0 150px rgba(255,180,70,.25);
+
+z-index:10;
+
+overflow:hidden;
+
+}
+
+/* =====================================================
+MOON
+===================================================== */
+
+.moon{
+
+position:absolute;
+
+width:100px;
+height:100px;
+
+border-radius:50%;
+
+background:
+radial-gradient(
+circle at 30% 30%,
+#ffffff,
+#dbe9ff 55%,
+#aebee8
+);
+
+overflow:hidden;
+
+z-index:10;
+
+box-shadow:
+0 0 45px rgba(255,255,255,.35);
+
+}
+
+.moon-phase{
+
+position:absolute;
+inset:0;
+background:black;
+border-radius:50%;
+opacity:.88;
+
+}
+
+/* =====================================================
+STARS
+===================================================== */
+
+.star{
+
+position:absolute;
+
+width:2px;
+height:2px;
+
+border-radius:50%;
+
+background:white;
+
+opacity:.4;
+
+animation:
+starBlink ease infinite alternate;
+
+}
+
+@keyframes starBlink{
+
+0%{
+opacity:.15;
+transform:scale(.7);
+}
+
+100%{
+opacity:1;
+transform:scale(1.3);
+}
+
+}
+
+/* =====================================================
+METEORS
+===================================================== */
+
+#meteorContainer{
+position:fixed;
+inset:0;
+pointer-events:none;
+overflow:hidden;
+z-index:-4;
+}
+
+.meteor{
+
+position:absolute;
+
+width:3px;
+height:3px;
+
+border-radius:50%;
+
+background:white;
+
+box-shadow:
+0 0 10px white,
+0 0 20px #7dd3fc,
+0 0 40px #00bfff;
+
+opacity:0;
+
+}
+
+.meteor::after{
+
+content:'';
+
+position:absolute;
+
+top:50%;
+left:50%;
+
+width:140px;
+height:2px;
+
+background:
+linear-gradient(
+90deg,
+rgba(255,255,255,.95),
+rgba(125,211,252,.4),
+transparent
+);
+
+transform-origin:left center;
+
+border-radius:999px;
+
+filter:blur(1px);
+
+}
+
+@keyframes meteorFly{
+
+0%{
+opacity:0;
+transform:
+translate3d(0,0,0)
+rotate(-18deg);
+}
+
+10%{
+opacity:1;
+}
+
+100%{
+opacity:0;
+transform:
+translate3d(-700px,240px,0)
+rotate(-18deg);
+}
+
+}
+
+/* =====================================================
+CLOUDS
+===================================================== */
+
+.cloud{
+
+position:absolute;
+
+background:
+rgba(255,255,255,.12);
+
+border-radius:100px;
+
+filter:blur(2px);
+
+animation:
+cloudMove linear infinite;
+
+}
+
+@keyframes cloudMove{
+
+from{
+transform:translateX(-250px);
+}
+
+to{
+transform:translateX(120vw);
+}
+
+}
+
+/* =====================================================
+FLOAT ITEMS
+===================================================== */
+
+.float-item{
+position:fixed;
+bottom:-80px;
+pointer-events:none;
+opacity:.85;
+z-index:1;
+filter:none !important;
+mix-blend-mode:normal !important;
+animation:floatUp linear forwards;
+}
+
+.glass,
+.ecg-box,
+.photo-frame,
+.feature-icons{
+position:relative;
+z-index:5;
+}
+
+@keyframes floatUp{
+
+0%{
+transform:
+translateY(0)
+rotate(0deg);
+opacity:0;
+}
+
+15%{
+opacity:.65;
+}
+
+100%{
+transform:
+translateY(-130vh)
+rotate(360deg);
+opacity:0;
+}
+
+}
+
+/* =====================================================
+FLOATING BG
+===================================================== */
+
+.floating-bg{
+
+position:fixed;
+
+inset:0;
+
+overflow:hidden;
+
+pointer-events:none;
+
+z-index:1;
+
+}
+
+/* =====================================================
+HERO
+===================================================== */
+
+.hero{
+
+min-height:100vh;
+
+display:flex;
+flex-direction:column;
+
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+padding:20px;
+
+position:relative;
+z-index:10;
+
+}
+
+/* =====================================================
+TITLE
+===================================================== */
+
+.hero h1{
+
+font-size:5.5rem;
+
+font-weight:700;
+
+letter-spacing:4px;
+
+color:#0f172a;
+
+transition:
+all 1s ease;
+
+text-shadow:
+0 0 8px rgba(0,0,0,.08);
+
+}
+
+.hero h1.night{
+
+color:#eaf9ff;
+
+text-shadow:
+0 0 15px rgba(125,211,252,.35),
+0 0 30px rgba(125,211,252,.15);
+
+}
+
+/* =====================================================
+TEXT
+===================================================== */
+
+.typing{
+
+margin-top:20px;
+
+font-size:
+clamp(1rem,2vw,1.25rem);
+
+color:#e6f9ff;
+
+min-height:40px;
+
+text-shadow:
+0 0 10px rgba(255,255,255,.1);
+
+}
+
+/* =====================================================
+COUNTDOWN
+===================================================== */
+
+.countdown{
+
+display:flex;
+gap:20px;
+
+margin-top:40px;
+
+flex-wrap:wrap;
+justify-content:center;
+
+position:relative;
+z-index:10;
+
+}
+
+.box{
+
+padding:20px;
+
+min-width:100px;
+
+background:
+rgba(255,255,255,.08);
+
+border-radius:24px;
+
+backdrop-filter:blur(14px);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+transition:
+transform .45s cubic-bezier(.22,1,.36,1),
+box-shadow .45s cubic-bezier(.22,1,.36,1);
+
+position:relative;
+z-index:10;
+
+}
+
+.box:hover{
+
+transform:
+translateY(-6px)
+scale(1.04);
+
+box-shadow:
+0 0 24px rgba(125,211,252,.28);
+
+}
+
+.box h2{
+
+font-size:2rem;
+transition:all 1s ease;
+
+background:linear-gradient(
+90deg,
+#0f172a,
+#1e293b,
+#334155
+);
+
+background-clip:text;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+.box h2.night{
+
+background:linear-gradient(
+90deg,
+#ffffff,
+#9adfff,
+#7dd3fc
+);
+
+background-clip:text;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+text-shadow:
+0 0 15px rgba(125,211,252,.35),
+0 0 30px rgba(125,211,252,.15);
+
+}
+
+.box p{
+font-size:0.95rem;
+font-weight:600;
+transition:all 1s ease;
+color:#0f172a;
+background:none !important;
+-webkit-text-fill-color:unset !important;
+}
+
+.hero h1.night,
+.box h2.night{
+
+background:
+linear-gradient(
+90deg,
+#ffffff,
+#dff7ff,
+#7dd3fc
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+text-shadow:
+0 0 12px rgba(125,211,252,.35),
+0 0 25px rgba(125,211,252,.18);
+
+}
+
+.box p.night{
+color:#eaf9ff !important;
+
+text-shadow:
+0 0 15px rgba(125,211,252,.35),
+0 0 30px rgba(125,211,252,.15);
+}
+
+.count-label{
+font-size:0.95rem;
+font-weight:600;
+transition:all 1s ease;
+color:#0f172a;
+}
+
+.count-label.night{
+color:#eaf9ff;
+
+text-shadow:
+0 0 15px rgba(125,211,252,.35),
+0 0 30px rgba(125,211,252,.15);
+}
+/* =====================================================
+BUTTON
+===================================================== */
+
+.btn{
+
+position:relative;
+
+padding:16px 44px;
+
+margin-top:35px;
+
+border:none;
+
+border-radius:60px;
+
+background:
+linear-gradient(
+135deg,
+#00bfff,
+#0066ff
+);
+
+color:white;
+
+font-size:1rem;
+font-weight:600;
+
+cursor:pointer;
+
+overflow:hidden;
+
+box-shadow:
+0 0 20px rgba(0,191,255,.45),
+0 0 40px rgba(0,102,255,.25);
+
+transition:
+all .45s cubic-bezier(.22,1,.36,1);
+
+z-index:10;
+
+}
+
+.btn::before{
+
+content:'';
+
+position:absolute;
+
+top:-120%;
+left:-40%;
+
+width:50%;
+height:300%;
+
+background:
+linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.35),
+transparent
+);
+
+transform:rotate(25deg);
+
+transition:.8s;
+
+}
+
+.btn:hover::before{
+left:140%;
+}
+
+.btn:hover{
+
+transform:
+translateY(-6px)
+scale(1.04);
+
+box-shadow:
+0 0 35px rgba(0,191,255,.55),
+0 0 60px rgba(0,191,255,.25);
+
+}
+
+.special-icons{
+  display:flex;
+  justify-content:center;
+  gap:22px;
+  margin-top:30px;
+  flex-wrap:nowrap;
+}
+
+.special-btn{
+  width:65px;
+  height:65px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(18px);
+  font-size:28px;
+  cursor:pointer;
+  transition:all .45s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 0 15px rgba(125,211,252,.15);
+  position:relative;
+  overflow:hidden;
+}
+
+.special-btn::before{
+  content:'';
+  position:absolute;
+  top:-60%;
+  left:-60%;
+  width:120%;
+  height:120%;
+  background:linear-gradient(45deg,transparent,rgba(255,255,255,.2),transparent);
+  transform:rotate(25deg);
+  transition:.8s;
+}
+
+.special-btn:hover::before{
+  left:120%;
+}
+
+.special-btn:hover{
+  transform:translateY(-8px) scale(1.08);
+  box-shadow:0 0 35px rgba(125,211,252,.45),
+    0 0 60px rgba(125,211,252,.18);
+}
+
+/* =====================================================
+FEATURE ICONS
+===================================================== */
+
+.feature-icons{
+
+display:flex;
+justify-content:center;
+align-items:center;
+gap:25px;
+width:100%;
+margin-top:20px;
+
+}
+
+.feature-icon{
+
+width:90px;
+height:90px;
+
+border-radius:24px;
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:blur(14px);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+align-items:center;
+
+cursor:pointer;
+
+transition:
+all .4s cubic-bezier(.22,1,.36,1);
+
+}
+
+.feature-icon:hover,
+.feature-icon:active{
+
+transform:
+translateY(-6px)
+scale(1.05);
+
+box-shadow:
+0 0 30px rgba(125,211,252,.35),
+0 0 60px rgba(125,211,252,.15);
+
+}
+
+.feature-icon p{
+
+font-size:.75rem;
+
+margin-top:5px;
+
+color:#dff7ff;
+
+}
+
+/* =====================================================
+SECOND PAGE
+===================================================== */
+
+.page{
+
+min-height:100vh;
+
+height:100vh;
+
+padding:50px 20px;
+
+overflow:visible;
+
+opacity:0;
+
+transform:
+translateY(40px)
+scale(.97);
+
+position:relative;
+z-index:10;
+
+}
+
+@keyframes fadePage{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.top-layout{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:50px;
+max-width:1200px;
+margin:auto;
+}
+
+.left-content{
+flex:0 0 55%;
+}
+
+/* =========================
+LAPTOP VIEW ONLY
+========================= */
+
+@media (min-width: 769px){
+
+  .top-layout{
+    display:flex;
+    align-items:flex-start;
+    justify-content:flex-start;
+    gap:20px;
+  }
+
+  .left-content{
+    width:800px;
+    max-width:800px;
+    text-align:left;
+  }
+
+  /* Happy Birthday title */
+  .page-title{
+    text-align:left;
+    margin-left:0;
+  }
+
+  /* Letter box */
+  .glass{
+    width:100%;
+    min-height:300px;
+    padding:40px;
+  }
+
+  /* 3 buttons */
+  .feature-icons{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+    margin-top:20px;
+  }
+
+  /* Love meter + frame */
+  .right-side{
+    width:360px;
+    flex-shrink:0;
+    margin-left:30px;
+  }
+
+}
+
+/* =====================================================
+PAGE TITLE
+===================================================== */
+
+.page-title{
+
+font-size:3rem;
+
+line-height:1.2;
+
+text-align:left;
+
+color:#7dd3fc;
+
+text-shadow:
+0 0 15px rgba(125,211,252,.25);
+
+white-space:nowrap;
+
+position:relative;
+z-index:10;
+
+}
+
+.title-emoji{
+display:inline;
+}
+
+/* =====================================================
+GLASS
+===================================================== */
+
+.glass{
+
+width:100%;
+padding:40px;
+padding-right:12px;
+min-height:300px;
+height:300px;
+
+border-radius:28px;
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:blur(14px);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+margin-top:20px;
+
+position:relative;
+z-index:10;
+overflow-y:auto;
+overflow-x:hidden;
+scroll-behavior:smooth;
+
+}
+
+.glass::-webkit-scrollbar{
+width:6px;
+}
+
+.glass::-webkit-scrollbar-track{
+background:transparent;
+}
+
+.glass::-webkit-scrollbar-thumb{
+background:#63b3ff;
+border-radius:20px;
+}
+
+.glass::-webkit-scrollbar-thumb:hover{
+background:#90cdf4;
+}
+
+.glass{
+scrollbar-width:thin;
+scrollbar-color:#63b3ff transparent;
+}
+
+.message-box{
+    max-height:none;
+    overflow:visible;
+    padding:25px;
+    line-height:1.9;
+}
+
+.glass h2{
+font-size:1.45rem;
+line-height:1.3;
+margin-bottom:14px;
+color:#7dd3fc;
+}
+
+.glass p{
+font-size:1rem;
+line-height:1.8;
+color:#eaf9ff;
+margin-bottom:14px;
+}
+
+.glass:hover{
+
+transform:
+translateY(-5px)
+scale(1.01);
+
+box-shadow:
+0 0 26px rgba(0,191,255,.25);
+
+}
+
+/* =====================================================
+RIGHT SIDE
+===================================================== */
+
+.right-side{
+
+flex:0 0 320px;
+
+display:flex;
+flex-direction:column;
+gap:25px;
+
+position:relative;
+z-index:10;
+
+}
+
+/* =====================================================
+LOVE METER
+===================================================== */
+
+.meter-title{
+
+width:100%;
+max-width:420px;
+margin:0 auto 15px;
+
+font-size:1rem;
+
+letter-spacing:4px;
+
+color:#dff7ff;
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+}
+
+.ecg-box{
+width:100%;
+height:130px;
+
+border-radius:26px;
+
+background:rgba(255,255,255,.06);
+
+overflow:hidden;
+
+position:relative;
+
+backdrop-filter:blur(10px);
+
+transition:
+all .45s cubic-bezier(.22,1,.36,1);
+
+cursor:pointer;
+
+perspective:1200px;
+}
+
+
+.love-meter-card{
+position:relative;
+width:100%;
+height:100%;
+transform-style:preserve-3d;
+-webkit-transform-style:preserve-3d;
+transition:transform .9s cubic-bezier(.22,1,.36,1);
+}
+
+.love-meter-card.flipped{
+
+transform:rotateY(180deg);
+
+}
+
+.meter-front,
+.meter-back{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+border-radius:26px;
+
+backface-visibility:hidden;
+-webkit-backface-visibility:hidden;
+
+overflow:hidden;
+transform-style:preserve-3d;
+-webkit-transform-style:preserve-3d;
+}
+
+.meter-front{
+background:rgba(255,255,255,.06);
+backdrop-filter:blur(12px);
+}
+
+.meter-back{
+transform:rotateY(180deg);
+
+background:
+rgba(255,255,255,.06);
+
+backdrop-filter:blur(12px);
+
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.pass-lock{
+
+display:flex;
+
+gap:18px;
+
+}
+
+.digit-box{
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+.digit-box button{
+
+width:50px;
+
+height:30px;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+background:
+rgba(255,255,255,.12);
+
+color:white;
+
+font-size:12px;
+
+}
+
+.digit-box div{
+
+width:50px;
+
+height:50px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:26px;
+
+font-weight:700;
+
+color:#7dd3fc;
+
+}
+
+.ecg-canvas{
+width:100%;
+height:130px;
+}
+
+/* =====================================================
+PHOTO FRAME
+===================================================== */
+
+.photo-frame{
+
+width:240px;
+height:330px;
+
+margin:auto;
+
+padding:10px;
+
+border-radius:28px;
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,.1),
+rgba(0,191,255,.08)
+);
+
+backdrop-filter:blur(12px);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+overflow:hidden;
+
+transition:
+box-shadow .45s cubic-bezier(.22,1,.36,1),
+transform .45s cubic-bezier(.22,1,.36,1),
+background .45s cubic-bezier(.22,1,.36,1);
+
+cursor:pointer;
+
+position:relative;
+z-index:10;
+
+}
+
+.photo-frame:hover{
+
+transform:
+translateY(-8px)
+scale(1.03);
+
+box-shadow:
+0 0 30px rgba(125,211,252,.22);
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,.15),
+rgba(0,191,255,.12)
+);
+
+}
+
+/* =====================================================
+PHOTO SECTION
+===================================================== */
+
+.photo-section{
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+width:100%;
+
+}
+
+.frame-title{
+
+text-align:center;
+
+margin-bottom:12px;
+
+font-size:1rem;
+
+font-weight:600;
+
+letter-spacing:2px;
+
+color:#7dd3fc;
+
+text-shadow:
+0 0 10px rgba(125,211,252,.25);
+
+}
+
+.frame-emoji{
+
+-webkit-text-fill-color:initial !important;
+color:unset !important;
+
+text-shadow:none !important;
+
+filter:none !important;
+
+}
+
+.photo-frame img{
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+display:block;
+
+border-radius:18px;
+
+opacity:1;
+
+transform:scale(1);
+
+transition:
+opacity .7s ease,
+transform 1.2s ease;
+
+will-change:
+opacity,transform;
+
+backface-visibility:hidden;
+
+transform:translateZ(0);
+
+}
+
+/* PHOTO SLIDER */
+.photo-slider{
+
+  position:relative;
+
+  width:100%;
+  height:100%;
+
+  overflow:hidden;
+
+  border-radius:20px;
+
+}
+
+.slider-photo{
+
+  position:absolute;
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  opacity:0;
+
+  transition:opacity .8s ease-in-out;
+
+  backface-visibility:hidden;
+
+  transform:translateZ(0);
+
+  will-change:opacity;
+
+}
+
+.slider-photo.active{
+
+  opacity:1;
+
+}
+
+.fade-out{
+
+opacity:0;
+
+transform:scale(1.05);
+
+}
+
+.fade-in{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+@keyframes glassMove{
+
+0%{
+transform:
+translateX(-100%)
+rotate(25deg);
+}
+
+100%{
+transform:
+translateX(100%)
+rotate(25deg);
+}
+
+}
+
+.feature-icons{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:20px;
+margin:25px 0;
+width:100%;
+flex-direction:row;
+}
+
+.feature-icon{
+width:90px;
+height:90px;
+border-radius:24px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+cursor:pointer;
+background:
+rgba(255,255,255,.08);
+backdrop-filter:blur(16px);
+border:
+1px solid rgba(255,255,255,.15);
+transition:.4s;
+box-shadow:
+0 0 15px rgba(125,211,252,.15);
+position:relative;
+z-index:10;
+}
+
+.feature-icon:hover{
+transform:
+translateY(-4px)
+scale(1.08);
+box-shadow:
+0 0 30px rgba(125,211,252,.4);
+}
+
+.modal{
+position:fixed;
+inset:0;
+display:none;
+align-items:center;
+justify-content:center;
+background:rgba(0,0,0,.55);
+padding:20px;
+backdrop-filter:blur(4px);
+}
+
+.popup-overlay{
+position:fixed;
+inset:0;
+
+display:none;
+justify-content:center;
+align-items:center;
+
+width:100vw;
+height:100dvh;
+
+background:rgba(0,0,0,.65);
+
+backdrop-filter:blur(12px);
+-webkit-backdrop-filter:blur(12px);
+
+z-index:999999;
+
+overflow:hidden;
+
+opacity:1;
+
+transition:opacity .3s ease;
+}
+
+.popup-card{
+
+width:min(90vw,750px);
+
+height:auto;
+
+max-height:85vh;
+
+display:flex;
+
+flex-direction:column;
+
+overflow:hidden;
+
+padding:30px;
+
+padding-top:65px;
+
+border-radius:35px;
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,.10),
+rgba(0,191,255,.08)
+);
+
+backdrop-filter:blur(18px);
+-webkit-backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.15);
+
+position:relative;
+
+margin:20px auto;
+
+z-index:100000;
+
+box-shadow:
+0 10px 35px rgba(0,0,0,.45),
+0 0 20px rgba(125,211,252,.15);
+
+animation:popupShow .35s ease;
+
+scrollbar-width:none;
+
+-ms-overflow-style:none;
+
+}
+
+.popup-card::-webkit-scrollbar{
+
+display:none;
+
+}
+
+.popup-card{
+filter:none !important;
+}
+
+@keyframes popupShow{
+from{
+opacity:0;
+transform:scale(.85);
+}
+
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.close-popup{
+
+position:absolute;
+
+top:18px;
+
+right:18px;
+
+width:42px;
+height:42px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+border:none;
+outline:none;
+
+border-radius:50%;
+
+cursor:pointer;
+
+font-size:20px;
+
+background:rgba(15,23,42,.75);
+
+backdrop-filter:blur(10px);
+
+color:white;
+
+transition:.3s;
+
+z-index:9999;
+
+}
+
+.close-popup:hover{
+
+background:#00bfff;
+
+transform:scale(1.08);
+
+box-shadow:
+0 0 20px
+rgba(0,191,255,.5);
+
+}
+
+.love-certificate{
+
+position:relative;
+
+padding:35px;
+
+border-radius:30px;
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,.12),
+rgba(0,191,255,.08)
+);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(125,211,252,.25);
+
+text-align:center;
+
+overflow:hidden;
+
+animation:
+certificatePop .6s ease;
+}
+
+.love-certificate h2{
+
+color:#7dd3fc;
+
+font-size:2rem;
+
+letter-spacing:2px;
+
+margin-bottom:20px;
+
+text-shadow:
+0 0 20px rgba(125,211,252,.45);
+}
+
+.certificate-line{
+
+height:2px;
+
+margin:18px 0;
+
+background:
+linear-gradient(
+90deg,
+transparent,
+#7dd3fc,
+transparent
+);
+}
+
+.certificate-content p{
+
+margin:18px 0;
+
+font-size:1rem;
+
+line-height:1.8;
+
+color:#eaf9ff;
+}
+
+.verify-badge{
+
+position:absolute;
+
+top:20px;
+
+right:-45px;
+
+padding:8px 55px;
+
+background:#00c853;
+
+color:white;
+
+font-weight:700;
+
+transform:rotate(35deg);
+
+box-shadow:
+0 0 20px rgba(0,200,83,.6);
+
+animation:
+badgeGlow 2s infinite;
+}
+
+.verified-text{
+
+margin-top:20px;
+
+font-size:1.2rem;
+
+font-weight:700;
+
+color:#00ff99;
+
+text-shadow:
+0 0 15px rgba(0,255,153,.45);
+
+animation:
+verifiedBlink 2s infinite;
+}
+
+@keyframes badgeGlow{
+
+0%{
+
+box-shadow:
+0 0 10px rgba(0,255,150,.2);
+
+}
+
+50%{
+
+box-shadow:
+0 0 30px rgba(0,255,150,.8);
+
+}
+
+100%{
+
+box-shadow:
+0 0 10px rgba(0,255,150,.2);
+
+}
+
+}
+
+@keyframes verifiedBlink{
+
+0%{
+
+opacity:.6;
+
+}
+
+50%{
+
+opacity:1;
+
+}
+
+100%{
+
+opacity:.6;
+
+}
+
+}
+
+@keyframes certificatePop{
+
+0%{
+
+opacity:0;
+
+transform:
+scale(.8);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:
+scale(1);
+
+}
+
+}
+
+.popup-scroll{
+
+    flex:1;
+
+    max-height:70vh;
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+    scroll-behavior:smooth;
+
+    -webkit-overflow-scrolling:touch;
+
+    padding-right:8px;
+
+    scrollbar-width:thin;
+
+    scrollbar-color:#7dd3fc transparent;
+
+}
+
+.popup-scroll::-webkit-scrollbar{
+
+    width:7px;
+
+}
+
+.popup-scroll::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+.popup-scroll::-webkit-scrollbar-thumb{
+
+    background:#7dd3fc;
+
+    border-radius:20px;
+
+}
+
+.popup-scroll::-webkit-scrollbar-thumb:hover{
+
+    background:#5fbfff;
+
+}
+
+.certificate-scroll{
+
+flex:1;
+
+overflow-y:auto;
+
+overflow-x:hidden;
+
+max-height:70vh;
+
+padding-right:8px;
+
+scroll-behavior:smooth;
+
+scrollbar-width:thin;
+
+scrollbar-color:#7dd3fc transparent;
+
+}
+
+.certificate-scroll::-webkit-scrollbar{
+
+width:7px;
+
+}
+
+.certificate-scroll::-webkit-scrollbar-thumb{
+
+background:#7dd3fc;
+
+border-radius:20px;
+
+}
+
+.certificate-scroll::-webkit-scrollbar-track{
+
+background:transparent;
+
+}
+
+.modal-box{
+width:min(720px,100%);
+max-height:90vh;
+overflow-y:auto;
+background:rgba(10,18,35,.94);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.12);
+border-radius:30px;
+padding:28px;
+position:relative;
+box-shadow:0 20px 80px rgba(0,0,0,.45);
+}
+
+.close-btn{
+position:absolute;
+top:18px;
+right:18px;
+width:42px;
+height:42px;
+border:none;
+border-radius:50%;
+background:rgba(255,255,255,.12);
+color:white;
+font-size:1.1rem;
+cursor:pointer;
+transition:.25s;
+}
+
+.close-btn:hover{
+transform:scale(1.05);
+background:rgba(255,255,255,.18);
+}
+
+.moon-image,
+.space-image{
+width:100%;
+border-radius:24px;
+margin-top:18px;
+object-fit:cover;
+box-shadow:0 20px 60px rgba(0,0,0,.32);
+}
+
+.moon-content{
+margin-top:18px;
+color:#e6f9ff;
+line-height:1.9;
+}
+
+.chat-box{
+width:min(420px,100%);
+max-height:80vh;
+display:flex;
+flex-direction:column;
+background:rgba(255,255,255,.06);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.12);
+border-radius:28px;
+overflow:hidden;
+box-shadow:0 20px 80px rgba(0,0,0,.35);
+}
+
+/* =====================================================
+RESPONSIVE
+===================================================== */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:5.5rem !important;
+}
+
+.page{
+
+overflow-y:auto;
+overflow-x:hidden;
+height:100vh;
+
+-webkit-overflow-scrolling:touch;
+
+}
+
+.ecg-box{
+height:130px !important;
+}
+
+.digit-box div{
+width:40px !important;
+height:40px !important;
+font-size:22px !important;
+}
+
+.digit-box button{
+width:40px !important;
+height:24px !important;
+}
+
+.pass-lock{
+gap:12px !important;
+}
+
+.top-layout{
+
+flex-direction:column;
+
+align-items:center;
+
+gap:25px;
+
+}
+
+.left-content{
+
+width:100%;
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+.page-title{
+
+font-size:2.1rem;
+
+text-align:center;
+
+white-space:normal;
+
+line-height:1.3;
+
+}
+
+.title-emoji{
+display:block;
+margin-top:8px;
+}
+
+.glass{
+
+max-width:100%;
+
+width:100%;
+
+}
+
+.feature-icons{
+
+justify-content:center;
+
+margin-top:20px;
+
+}
+
+.right-side{
+
+width:100%;
+
+align-items:center;
+
+}
+
+.popup-card{
+
+position:relative;
+
+width:92%;
+
+max-height:85dvh;
+
+overflow-y:auto;
+
+padding-top:60px;
+}
+
+@media(max-width:768px){
+
+.close-popup{
+
+top:15px;
+
+right:15px;
+
+}
+
+.popup-card{
+
+padding-top:65px;
+
+}
+
+}
+
+.countdown{
+gap:12px;
+}
+
+.box{
+min-width:75px;
+padding:12px;
+}
+
+.box h2{
+font-size:1.5rem;
+}
+
+.box p{
+font-size:.8rem;
+}
+
+.btn{
+padding:14px 30px;
+font-size:.95rem;
+width:auto;
+max-width:90%;
+}
+
+
+}
+
+/* Disable Text Selection */
+
+html,
+body,
+*{
+
+  -webkit-user-select:none;
+  -moz-user-select:none;
+  -ms-user-select:none;
+  user-select:none;
+
+  -webkit-touch-callout:none;
+
+  -webkit-user-drag:none;
+
+}
+
+img{
+
+  pointer-events:none;
+
+  -webkit-user-drag:none;
+
+  user-select:none;
+
+}
+
+button{
+
+  user-select:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="floatingBg" class="floating-bg"></div>
+
+<div class="sky" id="sky">
+
+<div class="sun" id="sun"></div>
+
+<div class="moon" id="moon">
+<div class="moon-phase" id="moonPhase"></div>
+</div>
+
+</div>
+
+<div id="meteorContainer"></div>
+
+<div class="loader" id="loader">
+
+<div class="loader-text">
+ACCESSING MY POKKIE'S HEART 🦋💙✨
+</div>
+
+</div>
+
+<div class="main-content">
+
+<section class="hero">
+
+<h1 id="mainTitle">
+VAANDU
+</h1>
+
+<div class="typing" id="typing"></div>
+
+<div class="countdown">
+
+<div class="box">
+<h2 id="days">00</h2>
+<p class="count-label">Days</p>
+</div>
+
+<div class="box">
+<h2 id="hours">00</h2>
+<p class="count-label">Hours</p>
+</div>
+
+<div class="box">
+<h2 id="minutes">00</h2>
+<p class="count-label">Minutes</p>
+</div>
+
+<div class="box">
+<h2 id="seconds">00</h2>
+<p class="count-label">Seconds</p>
+</div>
+
+</div>
+
+<button class="btn" onclick="openSecondPage()">
+Open Love Letter 💌
+</button>
+</section>
+
+</div>
+
+<div id="popupOverlay" class="popup-overlay" onclick="if(event.target===this) closePopup()">
+  <div class="popup-card">
+    <button class="close-popup" onclick="closePopup()">✕</button>
+    <div id="popupContent"></div>
+  </div>
+</div>
+
+<script>
+
+/* ===========================
+   BIRTHDAY ENGINE
+=========================== */
+
+let countdownInterval = null;
+
+function getBirthdayTarget(){
+
+    return new Date(
+        2026,
+        7,
+        7,
+        0,
+        0,
+        0,
+        0
+    );
+
+}
+
+function isUnlocked(){
+
+    const now = new Date();
+
+    return now >= getBirthdayTarget();
+
+}
+
+function unlockWebsite(){
+
+    if(isUnlocked()) return;
+
+    if(countdownInterval){
+
+        clearInterval(countdownInterval);
+
+    }
+
+    document.getElementById("days").textContent="00";
+    document.getElementById("hours").textContent="00";
+    document.getElementById("minutes").textContent="00";
+    document.getElementById("seconds").textContent="00";
+
+    closeLockedPopup();
+
+}
+
+/* LOADER */
+
+window.addEventListener('load',()=>{
+
+setTimeout(()=>{
+
+document
+.getElementById('loader')
+.classList.add('hide');
+
+document.body.classList.add('loaded');
+
+document.body.style.overflow='hidden';
+
+},3200);
+
+});
+
+/* FLOAT ITEMS */
+
+const floatEmojis =
+['💙','🖤','🍼'];
+
+function createFloatItem(){
+
+const item=document.createElement('div');
+
+item.className='float-item';
+
+item.innerHTML=
+floatEmojis[
+Math.floor(Math.random()*floatEmojis.length)
+];
+
+item.style.left=Math.random()*100+'vw';
+
+item.style.fontSize=
+(Math.random()*20+18)+'px';
+
+item.style.animationDuration=
+(Math.random()*8+12)+'s';
+
+document.body.appendChild(item);
+
+setTimeout(()=>{
+item.remove();
+},20000);
+
+}
+
+setInterval(createFloatItem,2800);
+
+/* TYPING */
+
+const text =
+"You are my forever happiness 💙🖤✨";
+
+let i = 0;
+
+function typing(){
+
+if(i < text.length){
+
+document
+.getElementById('typing')
+.innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(typing,90);
+
+}
+
+}
+
+typing();
+
+/* COUNTDOWN */
+
+
+function updateCountdown(){
+
+    if(isUnlocked()){
+
+        if(countdownInterval){
+
+            clearInterval(countdownInterval);
+
+        }
+
+        document.getElementById("days").textContent="00";
+        document.getElementById("hours").textContent="00";
+        document.getElementById("minutes").textContent="00";
+        document.getElementById("seconds").textContent="00";
+
+        return;
+
+    }
+
+    const now = new Date();
+    const target = getBirthdayTarget();
+    let distance = target.getTime() - now.getTime();
+
+    if(distance <= 0){
+
+        unlockWebsite();
+
+        document.getElementById("days").textContent="00";
+        document.getElementById("hours").textContent="00";
+        document.getElementById("minutes").textContent="00";
+        document.getElementById("seconds").textContent="00";
+
+        setTimeout(()=>{
+
+            openLetter();
+
+        },500);
+
+        return;
+
+    }
+
+    const days = Math.floor(distance/(1000*60*60*24));
+    const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+    const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+    const seconds = Math.floor((distance%(1000*60))/1000);
+
+    document.getElementById("days").textContent = String(days);
+    document.getElementById("hours").textContent = String(hours).padStart(2,"0");
+    document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
+    document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
+
+}
+
+updateCountdown();
+
+countdownInterval =
+setInterval(updateCountdown,1000);
+
+/* ===========================
+   STARTUP CHECK
+=========================== */
+
+window.addEventListener("load",()=>{
+
+    if(isUnlocked()){
+
+        document.getElementById("days").textContent="00";
+        document.getElementById("hours").textContent="00";
+        document.getElementById("minutes").textContent="00";
+        document.getElementById("seconds").textContent="00";
+
+        if(countdownInterval){
+
+            clearInterval(countdownInterval);
+
+        }
+
+    }
+
+});
+
+/* SKY */
+
+const sky =
+document.getElementById('sky');
+
+const sun =
+document.getElementById('sun');
+
+const moon =
+document.getElementById('moon');
+
+const moonPhase =
+document.getElementById('moonPhase');
+
+const title =
+document.getElementById('mainTitle');
+
+/* STARS */
+
+for(let i=0;i<80;i++){
+
+const star =
+document.createElement('div');
+
+star.classList.add('star');
+
+star.style.left =
+Math.random()*100+'vw';
+
+star.style.top =
+Math.random()*100+'vh';
+
+star.style.animationDuration =
+(Math.random()*4+2)+'s';
+
+sky.appendChild(star);
+
+}
+
+/* UPDATE SKY */
+
+function updateSky(){
+
+const now = new Date();
+
+const hour =
+now.getHours();
+
+const minute =
+now.getMinutes();
+
+const total =
+hour + minute/60;
+
+let dayProgress =
+(total - 6) / 12;
+
+if(dayProgress >= 0 && dayProgress <= 1){
+
+const x =
+dayProgress * 100;
+
+const arc =
+Math.sin(dayProgress * Math.PI);
+
+const y =
+75 - (arc * 55);
+
+sun.style.display='block';
+
+sun.style.left=x+'vw';
+sun.style.top=y+'vh';
+
+moon.style.display='none';
+
+title.classList.remove('night');
+
+document
+.querySelectorAll('.box h2,.box p,.count-label')
+.forEach(el=>{
+el.classList.remove('night');
+});
+
+if(total >= 6 && total < 10){
+
+sky.style.background =
+'linear-gradient(to bottom,#ffcc88,#ffe7ba,#dff6ff)';
+
+}else if(total >= 10 && total < 16){
+
+sky.style.background =
+'linear-gradient(to bottom,#6fcfff,#bcecff,#ecfbff)';
+
+}else{
+
+sky.style.background =
+'linear-gradient(to bottom,#ffb36b,#ffd2a1,#9ecfff)';
+
+}
+
+}else{
+
+let nightProgress;
+
+if(total < 6){
+
+nightProgress =
+(total + 6) / 12;
+
+}else{
+
+nightProgress =
+(total - 18) / 12;
+
+}
+
+const x =
+nightProgress * 100;
+
+const arc =
+Math.sin(nightProgress * Math.PI);
+
+const y =
+75 - (arc * 50);
+
+moon.style.display='block';
+
+moon.style.left=x+'vw';
+moon.style.top=y+'vh';
+
+sun.style.display='none';
+
+sky.style.background =
+'linear-gradient(to bottom,#020111,#0f2027,#13293d)';
+
+title.classList.add('night');
+
+document
+.querySelectorAll('.box h2,.box p,.count-label')
+.forEach(el=>{
+el.classList.add('night');
+});
+
+const moonDay =
+now.getDate()%30;
+
+if(moonDay <= 5){
+
+moonPhase.style.transform =
+'translateX(80%)';
+
+}else if(moonDay <= 10){
+
+moonPhase.style.transform =
+'translateX(45%)';
+
+}else if(moonDay <= 15){
+
+moonPhase.style.transform =
+'translateX(0%)';
+
+}else if(moonDay <= 20){
+
+moonPhase.style.transform =
+'translateX(-30%)';
+
+}else{
+
+moonPhase.style.transform =
+'translateX(-70%)';
+
+}
+
+}
+
+}
+
+updateSky();
+
+setInterval(updateSky,60000);
+
+/* METEORS */
+
+function createMeteor(){
+
+const hour =
+new Date().getHours();
+
+if(hour >= 6 && hour < 18){
+return;
+}
+
+const container =
+document.getElementById(
+'meteorContainer'
+);
+
+const meteor =
+document.createElement('div');
+
+meteor.classList.add('meteor');
+
+meteor.style.top =
+(Math.random()*40)
++ 'vh';
+
+meteor.style.left =
+(100 + Math.random()*20)
++ 'vw';
+
+meteor.style.animation =
+'meteorFly ' +
+(Math.random()*1.5+2.2)
++ 's linear forwards';
+
+container.appendChild(meteor);
+
+setTimeout(()=>{
+meteor.remove();
+},4000);
+
+}
+
+function meteorLoop(){
+
+createMeteor();
+
+const next =
+Math.random()*8000 + 5000;
+
+setTimeout(meteorLoop,next);
+
+}
+
+meteorLoop();
+
+/* LETTER */
+
+function openSecondPage(){
+
+    /* Forever unlocked */
+    if(isUnlocked()){
+
+        openLetter();
+
+        return;
+
+    }
+
+    const now = new Date();
+    const target = getBirthdayTarget();
+
+    /* Safety */
+
+    if(now >= target){
+
+        unlockWebsite();
+
+        openLetter();
+
+        return;
+
+    }
+
+    const distance =
+    target.getTime()-now.getTime();
+
+    const days = Math.max(
+        1,
+        Math.ceil(
+            distance/
+            (1000*60*60*24)
+        )
+    );
+
+    openLockedPopup(days);
+
+}
+
+function openLockedPopup(days){
+
+    const overlay =
+    document.getElementById("popupOverlay");
+
+    const content =
+    document.getElementById("popupContent");
+
+    overlay.style.display="flex";
+
+    content.innerHTML=`
+
+<div class="love-certificate">
+
+<h2>🔒 Surprise Locked 💙</h2>
+
+<p style="
+line-height:1.9;
+white-space:pre-line;
+">
+
+😂 Ayyoo Bubuuu...
+
+Innum <b>${days}</b> Day${days>1?"s":""} irukku...
+
+Poru diii... 😂💙
+
+Venna movaley... 🤣💙
+
+🎁 Un surprise safe-aa irukku...
+
+⏳ Correct time vandhaa dhaan unlock aagum. 🤭✨
+
+</p>
+
+<button
+class="btn"
+onclick="closeLockedPopup()">
+
+Okayy 💙 🖤 ✨
+
+</button>
+
+</div>
+
+`;
+
+}
+
+function closeLockedPopup(){
+
+    document
+    .getElementById("popupOverlay")
+    .style.display="none";
+
+}
+
+function openLetter(){
+
+document.body.style.overflow='hidden';
+
+document.documentElement.style.overflow='hidden';
+
+const hero = document.querySelector('.main-content');
+
+hero.style.transition =
+'all .9s cubic-bezier(.22,1,.36,1)';
+
+hero.style.opacity='0';
+
+hero.style.transform=
+'scale(1.04) translateY(40px)';
+
+setTimeout(()=>{
+
+document.body.innerHTML = `
+
+<div class="page">
+
+<div class="top-layout">
+
+<div class="left-content">
+
+<h1 class="page-title">
+Happy Birthday Pondatiii
+<span class="title-emoji">💙🖤✨</span>
+</h1>
+
+<div class="glass">
+
+<div class="message-box">
+
+<h2>💙 𝑯𝒂𝒑𝒑𝒊𝒆𝒔𝒕 𝑩𝒊𝒓𝒕𝒉𝒅𝒂𝒚, 𝒎𝒚 𝑩𝒖𝒃𝒖𝒖𝒖... 🥹💙🎂🦋</h2>
+
+<p>
+
+<b>My sweetest Bubuuu... 🌙💙</b><br><br>
+
+I've been thinking about what to write for your birthday... but the more I think, the more I realize that no words will ever be enough. 🥹💙 You mean so much more to me than I could ever explain.<br><br>
+
+You didn't just come into my life... somehow, you became my home. 🏡💙 The place where my heart feels safe, where I can be completely myself, and where I always find peace. That's what you are to me.<br><br>
+
+You know what's my favorite part of every day? It's you. 🤍 Your random messages, your laugh, your little tantrums, the way you care about me... even the smallest things you do make my whole day better. I don't even know when you became my biggest happiness... but now I can't imagine a single day without you. 🌎✨<br><br>
+
+<b>Bubuuu... there's something I've always wanted you to believe.</b> 🥹💙<br><br>
+
+Sometimes you say you're unlucky... and every time you say that, my heart feels a little heavy. 💔 Because I don't see you that way... not even a little.<br><br>
+
+If there's one person in this world who deserves endless happiness, genuine love, and every beautiful thing life has to offer... it's you. 🌸🫶🏻<br><br>
+
+So please... don't ever call yourself unlucky again. 🍀🤍<br><br>
+
+Do you know who's actually the lucky one?<br><br>
+
+<b>It's me. 💙</b><br><br>
+
+Out of billions of people in this world... life somehow brought <b>you</b> into <b>my</b> life. 🌍✨ If that's not luck, then I don't know what is.<br><br>
+
+You didn't bring bad luck into my life... you brought peace when my mind was restless. 🌿 You brought hope when I needed it the most. 🕊️ You gave me reasons to smile on days when I didn't even feel like smiling. 🌤️<br><br>
+
+If someone ever asks me what the luckiest thing that has ever happened to me is...<br><br>
+
+I'll smile without thinking twice and say,<br><br>
+
+<b>"Meeting my Bubuuu." 🥹💙</b><br><br>
+
+I just wish one day you could see yourself through my eyes... because then you'd finally understand why I'm so scared of losing you. You'll see the kindest heart, the purest soul, and the most beautiful blessing life has ever given me. 🌷🤍<br><br>
+
+Thank you for choosing me every single day. Thank you for believing in me, especially on the days I couldn't believe in myself. 🫂 You make me want to become a better person—not because you expect it from me, but because you deserve the best version of me. 🌱💙<br><br>
+
+Today isn't just your birthday... it's the day the person who changed my life was born. 🎂✨ While everyone is wishing you happiness, I'm quietly thanking God for writing our story together. 🙏🏻💫<br><br>
+
+I don't know what tomorrow has planned for us... life can change in ways we never expect. But there's one thing I know with all my heart...<br><br>
+
+<b>As long as we're holding each other's hands, we'll find our way through everything. 🤝🏻💙</b><br><br>
+
+There will be beautiful days, difficult days, silly arguments, long talks, tears, laughter, and moments that test us... but I hope one thing never changes...<br><br>
+
+<b>Us. 💙🍃</b><br><br>
+
+No matter how hard life gets... no matter how far life takes us... I hope we never stop choosing each other.<br><br>
+
+And Bubuuu... whenever you feel tired, scared, lost, or like you're not enough... please remember this one thing. 📌💙<br><br>
+
+<b>You'll always have me.</b><br><br>
+
+I'll be there to celebrate your victories, wipe your tears, make you laugh when you're sad, listen when the world feels too loud, and remind you every single day how incredibly special you are. 🕊️🌷<br><br>
+
+I pray that this new year of your life brings you everything you've been silently praying for. 🌠 May every closed door open at the right time, may every disappointment turn into a beautiful beginning, and may your heart always find peace no matter what life brings. 🤲🏻💙<br><br>
+
+More than anything else... I just want to see you genuinely happy. Because your smile will always be my favorite view, and your happiness will always feel like my biggest achievement. 🥹💙<br><br>
+
+<b>Happy Birthday, my Bubuuuu... 🎂💙🦋</b><br><br>
+
+Thank you for loving me. Thank you for staying. Thank you for making my life feel lighter, happier, and more meaningful. 🫶🏻✨<br><br>
+
+I don't know what I did to deserve someone as precious as you... but if life gives me the chance, I'll spend every single day proving that choosing you will always be the best decision I've ever made. 💍💙<br><br>
+
+<b>I love you more than words can ever say... more than distance can ever change... and more than time could ever measure. ♾️💙</b><br><br>
+
+No matter what happens... no matter where life takes us... my heart will always find its way back to you.<br><br>
+
+<b>Always yours... 💙</b><br><br>
+
+<b>— For your Dudu. 🫂💙✨</b>
+
+</p>
+
+</div>
+
+</div>
+
+<div class="feature-icons">
+
+<div class="feature-icon" onclick="openMoonPopup()">
+🌙
+<p>Moon</p>
+</div>
+
+<div class="feature-icon" onclick="openFuturePopup()">
+🛰️
+<p>Landsat View</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="right-side">
+
+<div class="meter-wrap">
+
+<div class="meter-title">
+LOVE METER
+<span>🎀💙🖤✨</span>
+</div>
+
+<div class="ecg-box">
+
+<div class="love-meter-card" id="loveMeterCard">
+
+<!-- FRONT -->
+
+<div class="meter-front">
+
+<canvas
+class="ecg-canvas"
+id="ecgCanvas"
+width="360"
+height="130"
+></canvas>
+
+</div>
+
+<!-- BACK -->
+
+<div class="meter-back">
+
+<div class="pass-lock">
+
+<div class="digit-box">
+
+<button onclick="increase(0)">▲</button>
+
+<div id="digit0">0</div>
+
+<button onclick="decrease(0)">▼</button>
+
+</div>
+
+<div class="digit-box">
+
+<button onclick="increase(1)">▲</button>
+
+<div id="digit1">0</div>
+
+<button onclick="decrease(1)">▼</button>
+
+</div>
+
+<div class="digit-box">
+
+<button onclick="increase(2)">▲</button>
+
+<div id="digit2">0</div>
+
+<button onclick="decrease(2)">▼</button>
+
+</div>
+
+<div class="digit-box">
+
+<button onclick="increase(3)">▲</button>
+
+<div id="digit3">0</div>
+
+<button onclick="decrease(3)">▼</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="photo-section">
+
+<h3 class="frame-title">
+Precious Frame <span class="frame-emoji">🎀</span>
+</h3>
+
+<div class="photo-frame">
+
+<div class="photo-slider">
+
+    <img id="photoA"
+      class="slider-photo active"
+      src="photo1.webp">
+
+    <img id="photoB"
+      class="slider-photo">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="popupOverlay" class="popup-overlay" onclick="if(event.target===this) closePopup()">
+  <div class="popup-card">
+    <button class="close-popup" onclick="closePopup()">✕</button>
+    <div id="popupContent"></div>
+  </div>
+</div>
+
+`;
+
+startECG();
+startPhotoSlider();
+setInterval(createFloatItem,2800);
+
+document
+.getElementById("loveMeterCard")
+.addEventListener(
+"dblclick",
+flipLoveMeter
+);
+
+document.body.classList.add("second-page");
+
+if(window.innerWidth <= 768){
+document.body.style.overflowY = "auto";
+document.documentElement.style.overflowY = "auto";
+}else{
+document.body.style.overflow = "hidden";
+document.documentElement.style.overflow = "hidden";
+}
+
+const page =
+document.querySelector('.page');
+
+page.style.opacity='0';
+page.style.transform=
+'translateY(50px) scale(.97)';
+
+requestAnimationFrame(()=>{
+
+page.style.transition=
+'all .9s cubic-bezier(.22,1,.36,1)';
+
+page.style.opacity='1';
+
+page.style.transform=
+'translateY(0) scale(1)';
+
+});
+
+},900);
+
+}
+
+function openMoonPopup(){
+const overlay =
+document.getElementById("popupOverlay");
+
+const content =
+document.getElementById("popupContent");
+
+overlay.style.display="flex";
+
+document.body.style.overflow="hidden";
+
+document.querySelector('.page')?.classList.add('popup-open');
+
+content.innerHTML=`
+
+<div class="popup-scroll">
+
+<h2>  Waning Crescent Moon – August 7, 2007</h2>
+
+<img
+src="moon.webp"
+style="
+width:100%;
+border-radius:20px;
+margin-top:20px;
+">
+
+<div style="
+margin-top:20px;
+line-height:1.9;
+color:#eaf9ff;
+">
+
+<p>
+🌘 On August 7, 2007, the Moon was in its <b>Waning Crescent</b> phase. During this phase, only about <b>30% of the Moon's surface</b> was illuminated and visible from Earth. This phase appears just before the New Moon and marks the final stage of the lunar cycle.
+</p>
+
+<br>
+
+<p>
+🌙 The Waning Crescent Moon rises during the late night and early morning hours, often shining softly before sunrise. Unlike the bright Full Moon, this phase appears calm, peaceful, and gentle in the sky.
+</p>
+
+<br>
+
+<p>
+✨ Throughout history, the Waning Crescent Moon has been associated with reflection, wisdom, peace, and preparation for new beginnings. It symbolizes letting go of the past, learning from experiences, and getting ready for a fresh chapter ahead.
+</p>
+
+<br>
+
+<p>
+💙 People born under a Waning Crescent Moon are often described as thoughtful, caring, emotionally mature, and capable of bringing comfort to others. They usually value meaningful relationships, deep conversations, and the small beautiful moments in life.
+</p>
+
+<br>
+
+<p>
+🖤 On the night of August 7, 2007, this beautiful Waning Crescent Moon quietly illuminated the sky, making the day even more special. Its gentle light reminds us that every ending leads to a new beginning and every journey continues toward something beautiful.
+</p>
+
+<br>
+
+<div style="
+background:rgba(255,255,255,.08);
+padding:18px;
+border-radius:18px;
+border:1px solid rgba(255,255,255,.1);
+">
+
+<p><b>🌘 Moon Phase:</b> Waning Crescent</p>
+<p><b>🌙 Illumination:</b> Approximately 30%</p>
+<p><b>📅 Date:</b> August 7, 2007</p>
+<p><b>💫 Symbolism:</b> Reflection • Peace • Wisdom • New Beginnings</p>
+
+</div>
+
+</div>
+
+</div>
+`;
+}
+
+function openFuturePopup(){
+const overlay =
+document.getElementById("popupOverlay");
+
+const content =
+document.getElementById("popupContent");
+
+overlay.style.display="flex";
+
+document.body.style.overflow="hidden";
+
+document.querySelector('.page')?.classList.add('popup-open');
+
+content.innerHTML=`
+
+<div class="popup-scroll">
+
+<h2>🛰️ Landsat View</h2>
+
+<img
+src="future.webp"
+style="
+width:100%;
+border-radius:20px;
+margin-top:20px;
+">
+
+<div style="
+margin-top:20px;
+line-height:1.9;
+color:#eaf9ff;
+">
+
+<p>
+🛰️ This image showcases the beauty of Earth as seen from space through Landsat satellite imagery. The winding rivers, green fields, deserts, mountains, and unique land patterns reveal the incredible diversity of our planet.
+</p>
+
+<br>
+
+<p>
+🌍 From hundreds of kilometers above Earth, satellites capture details that are often impossible to appreciate from the ground. Every color, curve, and shape tells a story about nature and the environment.
+</p>
+
+<br>
+
+<p>
+✨ The Landsat program has been observing Earth for decades, helping scientists monitor forests, water resources, agriculture, climate change, and environmental transformations across the world.
+</p>
+
+<br>
+
+<p>
+🛰️ Looking at Earth from space offers a completely different perspective. Borders disappear, distances seem smaller, and the entire planet appears as one connected world filled with life and beauty.
+</p>
+
+<br>
+
+<p>
+💙 Every river follows its own path, every mountain has its own story, and every landscape forms a unique pattern. Together, they create a breathtaking masterpiece that reminds us how extraordinary our world truly is.
+</p>
+
+<br>
+
+<p>
+🌎 This view reminds us that life is much bigger than our daily worries. Every place we visit, every memory we create, and every person we meet becomes part of our own journey across this beautiful planet.
+</p>
+
+<br>
+
+<p>
+✨ No matter where we are, we all share the same Earth, the same sky, and the same future. From space, our world looks peaceful, connected, and wonderfully beautiful.
+</p>
+
+<br>
+
+<div style="
+background:rgba(255,255,255,.08);
+padding:18px;
+border-radius:18px;
+border:1px solid rgba(255,255,255,.1);
+">
+
+<p><b>🛰️ Satellite:</b> Landsat Program</p>
+<p><b>🌍 Subject:</b> Earth Observation</p>
+<p><b>📸 View:</b> Surface Patterns & Landscapes</p>
+<p><b>💫 Symbolism:</b> Unity • Beauty • Exploration • Discovery</p>
+
+</div>
+
+<br>
+
+<p style="
+text-align:center;
+font-size:1.05rem;
+font-weight:600;
+color:#7dd3fc;
+">
+🎀 Among the billions of places on Earth, my favorite place will always be wherever you are. 💙✨
+</p>
+
+</div>
+
+</div>
+
+`;}
+
+let digits=[0,0,0,0];
+let meterFlipped = false;
+
+function flipLoveMeter(){
+
+    const card = document.getElementById("loveMeterCard");
+    if(!card) return;
+
+    meterFlipped = !meterFlipped;
+
+    if(meterFlipped){
+        card.classList.add("flipped");
+    }else{
+        card.classList.remove("flipped");
+    }
+
+}
+
+function increase(index){
+
+  digits[index]++;
+
+  if(digits[index]>9){
+    digits[index]=0;
+  }
+
+  document.getElementById(
+    "digit"+index
+  ).innerText=
+  digits[index];
+
+  checkPassword();
+
+}
+
+function decrease(index){
+
+  digits[index]--;
+
+  if(digits[index]<0){
+    digits[index]=9;
+  }
+
+  document.getElementById(
+    "digit"+index
+  ).innerText=
+  digits[index];
+
+  checkPassword();
+
+}
+
+function checkPassword(){
+
+    const code = digits.join("");
+
+    if(code === "7877"){
+
+        setTimeout(()=>{
+
+            openSecretPopup();
+
+        },200);
+
+    }
+
+}
+
+function openSecretPopup(){
+
+const overlay =
+document.getElementById("popupOverlay");
+
+const content =
+document.getElementById("popupContent");
+
+overlay.style.display="flex";
+
+const closeBtn =
+document.querySelector(".close-popup");
+
+if(closeBtn){
+    closeBtn.style.display="none";
+}
+
+content.innerHTML=`
+
+<div class="certificate-scroll">
+
+<div class="love-certificate">
+
+<div class="verify-badge">
+✔ VERIFIED
+</div>
+
+<h2>💙 LOVE CERTIFICATE 💙</h2>
+
+<div class="certificate-line"></div>
+
+<div class="certificate-content">
+
+<p><b>Certificate No.</b><br>
+7877-LOVE-FOREVER</p>
+
+<p><b>Official Owner</b><br>
+❤️ Abarna ❤️</p>
+
+<p><b>Heart Status</b><br>
+Reserved Forever 💙</p>
+
+<p><b>Access Level</b><br>
+Unlimited ♾️</p>
+
+<p><b>Expiry Date</b><br>
+Never ✨</p>
+
+<p><b>Signed By</b><br>
+💙 Z.Shivakrishnaa 💙</p>
+
+</div>
+
+<div class="certificate-line"></div>
+
+<div class="verified-text">
+
+Verified Successfully ✅
+
+</div>
+
+<button
+class="btn"
+onclick="closeSecretPopup()"
+style="margin-top:25px;">
+
+Close 💙 🖤 ✨
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+function closeSecretPopup(){
+
+    const overlay = document.getElementById("popupOverlay");
+    const card = document.getElementById("loveMeterCard");
+
+    // Smooth fade out
+    if(overlay){
+
+        overlay.style.opacity = "0";
+
+        overlay.style.pointerEvents = "none";
+
+        setTimeout(()=>{
+
+            overlay.style.display = "none";
+
+            overlay.style.opacity = "";
+
+            overlay.style.pointerEvents = "";
+
+        },300);
+
+    }
+
+    // Smooth flip back
+    if(card){
+
+        card.classList.remove("flipped");
+
+    }
+
+    meterFlipped = false;
+
+    // Reset PIN after flip animation finishes
+    setTimeout(()=>{
+
+        digits = [0,0,0,0];
+
+        for(let i=0;i<4;i++){
+
+            const d = document.getElementById("digit"+i);
+
+            if(d){
+
+                d.innerText = "0";
+
+            }
+
+        }
+
+    },650);
+
+    const closeBtn = document.querySelector(".close-popup");
+
+    if(closeBtn){
+
+        closeBtn.style.display = "flex";
+
+    }
+
+}
+
+function closePopup(){
+
+document
+.getElementById(
+"popupOverlay"
+).style.display="none";
+
+const closeBtn=
+document.querySelector(
+".close-popup"
+);
+
+if(closeBtn){
+
+closeBtn.style.display="flex";
+
+}
+
+}
+
+function openPopup(type){
+
+const overlay =
+document.getElementById("popupOverlay");
+
+const content =
+document.getElementById("popupContent");
+
+const closeBtn =
+document.querySelector(".close-popup");
+
+if(closeBtn){
+
+closeBtn.style.display="flex";
+
+}
+
+let html="";
+
+if(type==="moon"){
+
+html=`
+
+<h2>🌙 Moon Of Her Birthday</h2>
+
+<img
+src="moon.webp"
+class="moon-image">
+
+<div class="moon-content">
+
+<!-- YOUR MOON CONTENT -->
+
+</div>
+
+`;
+
+}
+
+else if(type==="space"){
+
+html=`
+
+<h2>🛰️ Landsat View</h2>
+
+<img
+src="future.webp"
+class="space-image">
+
+<div class="moon-content">
+
+<!-- YOUR LANDSAT CONTENT -->
+
+</div>
+
+`;
+
+}
+
+content.innerHTML=html;
+
+overlay.style.display="flex";
+
+}
+
+function openMoonModal(){
+  openPopup('moon');
+}
+
+function openSpaceModal(){
+  openPopup('space');
+}
+
+/* ECG */
+
+function startECG(){
+
+const canvas =
+document.getElementById(
+'ecgCanvas'
+);
+
+if(!canvas) return;
+
+const ctx =
+canvas.getContext('2d');
+
+let offset = 0;
+
+function draw(){
+
+ctx.clearRect(
+0,0,
+canvas.width,
+canvas.height
+);
+
+ctx.beginPath();
+
+ctx.lineWidth = 3;
+
+ctx.strokeStyle = '#7df9ff';
+
+ctx.shadowBlur = 18;
+
+ctx.shadowColor = '#7df9ff';
+
+for(let x=0;x<canvas.width;x++){
+
+const noise =
+
+Math.sin((x+offset)/18)*8 +
+
+Math.sin((x+offset)/7)*4 +
+
+Math.sin((x+offset)/30)*12 +
+
+(Math.random()*3-1.5);
+
+const y =
+65 + noise;
+
+if(x===0){
+
+ctx.moveTo(x,y);
+
+}else{
+
+ctx.lineTo(x,y);
+
+}
+
+}
+
+ctx.stroke();
+
+offset += 1.4;
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+}
+
+/* PHOTO SLIDER */
+
+function startPhotoSlider(){
+
+  const photos=[
+
+    "photo1.webp",
+    "photo2.webp",
+    "photo3.webp",
+    "photo4.webp",
+    "photo5.webp",
+    "photo6.webp",
+    "photo7.webp",
+    "photo8.webp",
+    "photo9.webp",
+    "photo10.webp",
+    "photo11.webp",
+    "photo12.webp",
+    "photo13.webp",
+    "photo14.webp",
+    "photo15.webp",
+    "photo16.webp",
+    "photo17.webp"
+
+  ];
+
+  // Preload all images first
+  Promise.all(
+
+    photos.map(src=>{
+
+      return new Promise(resolve=>{
+
+        const img=new Image();
+
+        img.onload=resolve;
+        img.onerror=resolve;
+
+        img.src=src;
+
+      });
+
+    })
+
+  ).then(()=>{
+
+    const photoA=document.getElementById("photoA");
+    const photoB=document.getElementById("photoB");
+
+    let current=photoA;
+    let next=photoB;
+
+    let index=0;
+
+    current.src=photos[0];
+
+    current.classList.add("active");
+
+    setInterval(()=>{
+
+      index++;
+
+      if(index>=photos.length){
+
+        index=0;
+
+      }
+
+      next.src=photos[index];
+
+      requestAnimationFrame(()=>{
+
+        next.classList.add("active");
+
+        current.classList.remove("active");
+
+        [current,next]=[next,current];
+
+      });
+
+    },2500);
+
+  });
+
+}
+
+</script>
+
+<script>
+
+/* Disable Right Click */
+
+document.addEventListener("contextmenu",function(e){
+
+  e.preventDefault();
+
+});
+
+/* Disable Copy */
+
+document.addEventListener("copy",function(e){
+
+  e.preventDefault();
+
+});
+
+/* Disable Cut */
+
+document.addEventListener("cut",function(e){
+
+  e.preventDefault();
+
+});
+
+/* Disable Drag */
+
+document.addEventListener("dragstart",function(e){
+
+  e.preventDefault();
+
+});
+
+/* Disable Select */
+
+document.addEventListener("selectstart",function(e){
+
+  e.preventDefault();
+
+});
+
+/* Keyboard Shortcuts */
+
+document.addEventListener("keydown",function(e){
+
+  // Ctrl + C
+  if(e.ctrlKey && e.key.toLowerCase()=="c"){
+
+    e.preventDefault();
+
+  }
+
+  // Ctrl + X
+  if(e.ctrlKey && e.key.toLowerCase()=="x"){
+
+    e.preventDefault();
+
+  }
+
+  // Ctrl + A
+  if(e.ctrlKey && e.key.toLowerCase()=="a"){
+
+    e.preventDefault();
+
+  }
+
+  // Ctrl + S
+  if(e.ctrlKey && e.key.toLowerCase()=="s"){
+
+    e.preventDefault();
+
+  }
+
+  // Ctrl + U
+  if(e.ctrlKey && e.key.toLowerCase()=="u"){
+
+    e.preventDefault();
+
+  }
+
+  // Ctrl + Shift + I
+  if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()=="i"){
+
+    e.preventDefault();
+
+  }
+
+  // F12
+  if(e.key=="F12"){
+
+    e.preventDefault();
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
